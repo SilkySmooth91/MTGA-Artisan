@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #141623;
+  --color-primary: #ff4e46;
+  --color-text: #ffffff;
+  --color-muted: #b3b3b3;
+  --font-heading: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
