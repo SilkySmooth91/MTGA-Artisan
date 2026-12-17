@@ -5,7 +5,7 @@ import { friendlyError } from '../lib/errors.js';
 import { Button, TextField } from '../components/ui.jsx';
 
 export default function LoginPage() {
-  const { session, loading, signIn } = useAuth();
+  const { session, loading, expired, signIn } = useAuth();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,6 +45,12 @@ export default function LoginPage() {
           <img src="/fire_hammer_logo.png" alt="" className="size-10" />
           <h1 className="font-heading text-2xl tracking-wide">MTGA Artisan Admin</h1>
         </div>
+
+        {expired && !error && (
+          <p role="status" className="mb-4 rounded-md border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-sm text-amber-200">
+            Your session expired after 1 hour. Please sign in again.
+          </p>
+        )}
 
         <TextField
           id="email"
