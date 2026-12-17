@@ -13,43 +13,43 @@ export function validateEventForm({ name, date, time, url }, now = new Date()) {
 
   const cleanName = String(name ?? '').trim();
   if (!cleanName) {
-    errors.name = 'Il nome è obbligatorio.';
+    errors.name = 'Name is required.';
   } else if (cleanName.length > NAME_MAX_LENGTH) {
-    errors.name = `Il nome non può superare ${NAME_MAX_LENGTH} caratteri.`;
+    errors.name = `Name cannot exceed ${NAME_MAX_LENGTH} characters.`;
   }
 
   const cleanUrl = String(url ?? '').trim();
   if (!cleanUrl) {
-    errors.url = "L'URL è obbligatorio.";
+    errors.url = 'Link is required.';
   } else if (cleanUrl.length > URL_MAX_LENGTH) {
-    errors.url = `L'URL non può superare ${URL_MAX_LENGTH} caratteri.`;
+    errors.url = `Link cannot exceed ${URL_MAX_LENGTH} characters.`;
   } else if (!/^https?:\/\//i.test(cleanUrl) || !canParseUrl(cleanUrl)) {
-    errors.url = "Inserisci un URL valido che inizi con http:// o https://.";
+    errors.url = 'Enter a valid link starting with http:// or https://.';
   }
 
   let startsAt = null;
   if (!date) {
-    errors.date = 'La data è obbligatoria.';
+    errors.date = 'Date is required.';
   }
   if (!time) {
-    errors.time = "L'ora è obbligatoria.";
+    errors.time = 'Time is required.';
   }
   if (date && time) {
     const converted = romeLocalToUtc(date, time);
     if (!converted.ok && converted.reason === 'nonexistent') {
       errors.time =
-        "Questo orario non esiste: è saltato dal passaggio all'ora legale. Scegli un altro orario.";
+        'This time does not exist: it is skipped by the switch to daylight saving time. Choose another time.';
     } else if (!converted.ok) {
-      errors.date = 'Data o ora non valide.';
+      errors.date = 'Invalid date or time.';
     } else {
       startsAt = converted.iso;
       if (converted.ambiguous) {
         warnings.push(
-          "Questo orario si ripete nel passaggio all'ora solare: è stata usata la prima occorrenza (ora legale).",
+          'This time occurs twice when clocks go back: the first occurrence (daylight saving time) was used.',
         );
       }
       if (new Date(startsAt) < now) {
-        warnings.push('La data è nel passato: l\'evento comparirà tra gli eventi passati.');
+        warnings.push('The date is in the past: the event will appear among the past events.');
       }
     }
   }

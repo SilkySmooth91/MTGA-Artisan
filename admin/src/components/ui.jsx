@@ -52,7 +52,7 @@ export function TextField({ label, error, hint, id, className = '', ...props }) 
   );
 }
 
-export function Spinner({ label = 'Caricamento…' }) {
+export function Spinner({ label = 'Loading…' }) {
   return (
     <div role="status" className="flex items-center justify-center gap-3 py-10 text-sm text-muted">
       <span className="size-5 animate-spin rounded-full border-2 border-white/20 border-t-primary" />
@@ -67,7 +67,7 @@ export function ErrorState({ message, onRetry }) {
       <p>{message}</p>
       {onRetry && (
         <Button variant="secondary" className="mt-3" onClick={onRetry}>
-          Riprova
+          Try again
         </Button>
       )}
     </div>

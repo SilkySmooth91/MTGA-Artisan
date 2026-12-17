@@ -31,7 +31,7 @@ export default function EventFormPage() {
       if (error) {
         setLoadError(error);
       } else if (!event) {
-        setLoadError('Evento non trovato. Potrebbe essere stato eliminato.');
+        setLoadError('Event not found. It may have been deleted.');
       } else {
         const { date, time } = utcToRomeInputs(event.starts_at);
         setForm({ name: event.name, date, time, url: event.event_url });
@@ -80,7 +80,7 @@ export default function EventFormPage() {
       return;
     }
 
-    toast.success(isEdit ? 'Evento aggiornato.' : 'Evento creato.');
+    toast.success(isEdit ? 'Event updated.' : 'Event created.');
     navigate('/events');
   }
 
@@ -90,7 +90,7 @@ export default function EventFormPage() {
       <>
         <ErrorState message={loadError} />
         <Link to="/events" className="mt-4 inline-block text-primary hover:underline">
-          Torna agli eventi
+          Back to events
         </Link>
       </>
     );
@@ -100,13 +100,13 @@ export default function EventFormPage() {
 
   return (
     <>
-      <PageHeader title={isEdit ? 'Modifica evento' : 'Nuovo evento'} />
+      <PageHeader title={isEdit ? 'Edit event' : 'New event'} />
 
       <form onSubmit={handleSubmit} noValidate className="max-w-2xl">
         <Panel className="flex flex-col gap-4">
           <TextField
             id="name"
-            label="Nome"
+            label="Name"
             required
             maxLength={200}
             value={form.name}
@@ -117,7 +117,7 @@ export default function EventFormPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField
               id="date"
-              label="Data"
+              label="Date"
               type="date"
               required
               value={form.date}
@@ -126,19 +126,19 @@ export default function EventFormPage() {
             />
             <TextField
               id="time"
-              label="Ora"
+              label="Time"
               type="time"
               required
               value={form.time}
               error={errors.time}
-              hint={`Orario di ${EVENT_TIME_ZONE}`}
+              hint={`${EVENT_TIME_ZONE} time`}
               onChange={setField('time')}
             />
           </div>
 
           <TextField
             id="url"
-            label="Link dell'evento"
+            label="Event link"
             type="url"
             required
             placeholder="https://…"
@@ -149,7 +149,7 @@ export default function EventFormPage() {
 
           {startsAt && (
             <p className="rounded-md bg-white/5 px-3 py-2 text-sm text-muted">
-              Anteprima: <strong className="text-text">{formatRome(startsAt)}</strong> → salvato come{' '}
+              Preview: <strong className="text-text">{formatRome(startsAt)}</strong> → saved as{' '}
               {formatUtcTime(startsAt)}
             </p>
           )}
@@ -162,20 +162,20 @@ export default function EventFormPage() {
 
           {duplicateFound && (
             <p role="alert" className="rounded-md border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-sm text-amber-200">
-              Esiste già un evento con lo stesso nome e la stessa data. Premi "Salva comunque" per confermare.
+              An event with the same name and date already exists. Press "Save anyway" to confirm.
             </p>
           )}
         </Panel>
 
         <div className="mt-6 flex gap-3">
           <Button type="submit" disabled={saving}>
-            {saving ? 'Salvataggio…' : duplicateFound ? 'Salva comunque' : 'Salva'}
+            {saving ? 'Saving…' : duplicateFound ? 'Save anyway' : 'Save'}
           </Button>
           <Link
             to="/events"
             className="inline-flex items-center rounded-md border border-white/20 px-4 py-2 text-sm font-semibold text-text hover:bg-white/10"
           >
-            Annulla
+            Cancel
           </Link>
         </div>
       </form>

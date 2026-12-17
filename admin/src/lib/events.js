@@ -108,7 +108,7 @@ export async function updateEvent(id, values) {
     .maybeSingle();
 
   if (error) return { event: null, error: friendlyError(error) };
-  if (!data) return { event: null, error: 'Evento non trovato o modifica non consentita.' };
+  if (!data) return { event: null, error: 'Event not found or update not allowed.' };
   return { event: data, error: '' };
 }
 
@@ -117,7 +117,7 @@ export async function deleteEvent(id) {
 
   if (error) return { error: friendlyError(error) };
   if (!data || data.length === 0) {
-    return { error: 'Evento non trovato o eliminazione non consentita.' };
+    return { error: 'Event not found or deletion not allowed.' };
   }
   return { error: '' };
 }

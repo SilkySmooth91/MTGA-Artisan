@@ -7,9 +7,9 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import { Button, EmptyState, ErrorState, PageHeader, Spinner } from '../components/ui.jsx';
 
 const SCOPES = [
-  { value: 'all', label: 'Tutti' },
-  { value: 'upcoming', label: 'Prossimi' },
-  { value: 'past', label: 'Passati' },
+  { value: 'all', label: 'All' },
+  { value: 'upcoming', label: 'Upcoming' },
+  { value: 'past', label: 'Past' },
 ];
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -69,7 +69,7 @@ export default function EventsListPage() {
     if (error) {
       toast.error(error);
     } else {
-      toast.success(`Evento "${toDelete.name}" eliminato.`);
+      toast.success(`Event "${toDelete.name}" deleted.`);
       load();
     }
     setToDelete(null);
@@ -81,19 +81,19 @@ export default function EventsListPage() {
   return (
     <>
       <PageHeader
-        title="Eventi"
+        title="Events"
         actions={
           <Link
             to="/events/new"
             className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:text-white hover:brightness-110"
           >
-            Nuovo evento
+            New event
           </Link>
         }
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Filtro eventi" className="flex overflow-hidden rounded-md border border-white/15">
+        <div role="group" aria-label="Filter events" className="flex overflow-hidden rounded-md border border-white/15">
           {SCOPES.map((item) => (
             <button
               key={item.value}
@@ -110,8 +110,8 @@ export default function EventsListPage() {
         </div>
         <input
           type="search"
-          aria-label="Cerca evento per nome"
-          placeholder="Cerca per nome…"
+          aria-label="Search events by name"
+          placeholder="Search by name…"
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
           className="w-full max-w-xs rounded-md border border-white/15 bg-white/5 px-3 py-2 text-sm placeholder:text-muted/60 focus:outline-2 focus:outline-primary"
@@ -122,8 +122,8 @@ export default function EventsListPage() {
       {!state.loading && state.error && <ErrorState message={state.error} onRetry={load} />}
 
       {!state.loading && !state.error && state.events.length === 0 && (
-        <EmptyState title="Nessun evento trovato">
-          {search || scope !== 'all' ? 'Prova a cambiare filtro o ricerca.' : 'Crea il primo evento per iniziare.'}
+        <EmptyState title="No events found">
+          {search || scope !== 'all' ? 'Try changing the filter or the search.' : 'Create your first event to get started.'}
         </EmptyState>
       )}
 
@@ -132,11 +132,11 @@ export default function EventsListPage() {
           <table className="w-full min-w-170 text-left text-sm">
             <thead className="bg-white/5 text-xs text-muted uppercase">
               <tr>
-                <th scope="col" className="px-4 py-3">Nome</th>
-                <th scope="col" className="px-4 py-3">Data e ora</th>
-                <th scope="col" className="px-4 py-3">Stato</th>
+                <th scope="col" className="px-4 py-3">Name</th>
+                <th scope="col" className="px-4 py-3">Date and time</th>
+                <th scope="col" className="px-4 py-3">Status</th>
                 <th scope="col" className="px-4 py-3">Link</th>
-                <th scope="col" className="px-4 py-3 text-right">Azioni</th>
+                <th scope="col" className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
@@ -154,7 +154,7 @@ export default function EventsListPage() {
                           isUpcoming ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-muted'
                         }`}
                       >
-                        {isUpcoming ? 'Prossimo' : 'Passato'}
+                        {isUpcoming ? 'Upcoming' : 'Past'}
                       </span>
                     </td>
                     <td className="px-4 py-3">
@@ -164,7 +164,7 @@ export default function EventsListPage() {
                         rel="noopener noreferrer"
                         className="text-primary hover:underline"
                       >
-                        Apri
+                        Open
                       </a>
                     </td>
                     <td className="px-4 py-3">
@@ -173,10 +173,10 @@ export default function EventsListPage() {
                           to={`/events/${event.id}`}
                           className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-text hover:bg-white/10"
                         >
-                          Modifica
+                          Edit
                         </Link>
                         <Button variant="danger" className="px-3 py-1.5 text-xs" onClick={() => setToDelete(event)}>
-                          Elimina
+                          Delete
                         </Button>
                       </div>
                     </td>
@@ -189,20 +189,20 @@ export default function EventsListPage() {
       )}
 
       {!state.loading && !state.error && state.total > PAGE_SIZE && (
-        <nav aria-label="Paginazione" className="mt-4 flex items-center justify-between text-sm text-muted">
+        <nav aria-label="Pagination" className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>
-            Pagina {page + 1} di {pageCount} · {state.total} eventi
+            Page {page + 1} of {pageCount} · {state.total} events
           </span>
           <div className="flex gap-2">
             <Button variant="secondary" disabled={page === 0} onClick={() => updateParams({ page: page - 1 })}>
-              Precedente
+              Previous
             </Button>
             <Button
               variant="secondary"
               disabled={page + 1 >= pageCount}
               onClick={() => updateParams({ page: page + 1 })}
             >
-              Successiva
+              Next
             </Button>
           </div>
         </nav>
@@ -210,16 +210,16 @@ export default function EventsListPage() {
 
       <ConfirmDialog
         open={Boolean(toDelete)}
-        title="Eliminare l'evento?"
-        confirmLabel="Elimina"
+        title="Delete this event?"
+        confirmLabel="Delete"
         busy={deleting}
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}
       >
         {toDelete && (
           <p>
-            <strong className="text-text">{toDelete.name}</strong> ({formatRome(toDelete.starts_at)}) verrà
-            eliminato in modo definitivo.
+            <strong className="text-text">{toDelete.name}</strong> ({formatRome(toDelete.starts_at)}) will be
+            permanently deleted.
           </p>
         )}
       </ConfirmDialog>

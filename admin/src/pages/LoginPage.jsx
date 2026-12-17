@@ -29,7 +29,7 @@ export default function LoginPage() {
       // Credential failures get one generic message so the form doesn't reveal which accounts exist.
       setError(
         signInError.status === 400 || signInError.status === 422
-          ? 'Email o password non corretti.'
+          ? 'Incorrect email or password.'
           : friendlyError(signInError),
       );
     }
@@ -43,7 +43,7 @@ export default function LoginPage() {
       >
         <div className="mb-6 flex items-center gap-3">
           <img src="/fire_hammer_logo.png" alt="" className="size-10" />
-          <h1 className="font-heading text-2xl tracking-wide">Artisan Admin</h1>
+          <h1 className="font-heading text-2xl tracking-wide">MTGA Artisan Admin</h1>
         </div>
 
         <TextField
@@ -73,7 +73,7 @@ export default function LoginPage() {
         )}
 
         <Button type="submit" className="mt-6 w-full" disabled={submitting}>
-          {submitting ? 'Accesso in corso…' : 'Accedi'}
+          {submitting ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
     </div>

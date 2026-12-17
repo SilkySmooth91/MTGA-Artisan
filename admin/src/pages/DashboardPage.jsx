@@ -42,7 +42,7 @@ export default function DashboardPage() {
             to="/events/new"
             className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:text-white hover:brightness-110"
           >
-            Nuovo evento
+            New event
           </Link>
         }
       />
@@ -53,16 +53,16 @@ export default function DashboardPage() {
       {!state.loading && !state.error && state.stats && (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <StatCard label="Eventi in programma" value={state.stats.upcoming} />
-            <StatCard label="Eventi passati" value={state.stats.past} />
-            <StatCard label="Totale eventi" value={state.stats.total} />
+            <StatCard label="Upcoming events" value={state.stats.upcoming} />
+            <StatCard label="Past events" value={state.stats.past} />
+            <StatCard label="Total events" value={state.stats.total} />
           </div>
 
-          <h2 className="mt-10 mb-3 font-heading text-2xl tracking-wide">Prossimi eventi</h2>
+          <h2 className="mt-10 mb-3 font-heading text-2xl tracking-wide">Next events</h2>
           {state.next.length === 0 ? (
-            <EmptyState title="Nessun evento in programma">
+            <EmptyState title="No upcoming events">
               <Link to="/events/new" className="text-primary hover:underline">
-                Crea il primo evento
+                Create the first event
               </Link>
             </EmptyState>
           ) : (

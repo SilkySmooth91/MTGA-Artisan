@@ -5,7 +5,7 @@ import { Button } from './ui.jsx';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', end: true },
-  { to: '/events', label: 'Eventi' },
+  { to: '/events', label: 'Events' },
 ];
 
 function navLinkClass({ isActive }) {
@@ -27,9 +27,9 @@ export default function Layout() {
       >
         <div className="mb-6 hidden items-center gap-3 md:flex">
           <img src="/fire_hammer_logo.png" alt="" className="size-9" />
-          <span className="font-heading text-xl tracking-wide">Artisan Admin</span>
+          <span className="font-heading text-xl tracking-wide">MTGAA Admin</span>
         </div>
-        <nav aria-label="Navigazione principale" className="flex flex-col gap-1">
+        <nav aria-label="Main navigation" className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -46,7 +46,7 @@ export default function Layout() {
             className="flex cursor-not-allowed items-center justify-between rounded-md px-3 py-2 text-sm text-muted/50"
           >
             Deck
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] uppercase">in arrivo</span>
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] uppercase">coming soon</span>
           </span>
         </nav>
       </aside>
@@ -55,7 +55,7 @@ export default function Layout() {
         <header className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 md:px-8">
           <button
             type="button"
-            aria-label="Apri o chiudi il menu"
+            aria-label="Toggle menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
             className="rounded-md border border-white/20 px-3 py-1.5 text-sm md:hidden"
@@ -65,7 +65,7 @@ export default function Layout() {
           <div className="ml-auto flex items-center gap-3">
             <span className="hidden max-w-60 truncate text-sm text-muted sm:inline">{user?.email}</span>
             <Button variant="secondary" onClick={signOut}>
-              Esci
+              Sign out
             </Button>
           </div>
         </header>

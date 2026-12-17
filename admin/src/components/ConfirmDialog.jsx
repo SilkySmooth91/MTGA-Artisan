@@ -5,7 +5,7 @@ export default function ConfirmDialog({
   open,
   title,
   children,
-  confirmLabel = 'Conferma',
+  confirmLabel = 'Confirm',
   busy = false,
   onConfirm,
   onCancel,
@@ -39,10 +39,10 @@ export default function ConfirmDialog({
         <div className="mt-3 text-sm text-muted">{children}</div>
         <div className="mt-6 flex justify-end gap-3">
           <Button ref={cancelRef} variant="secondary" onClick={onCancel} disabled={busy}>
-            Annulla
+            Cancel
           </Button>
           <Button variant="danger" onClick={onConfirm} disabled={busy}>
-            {busy ? 'Attendi…' : confirmLabel}
+            {busy ? 'Please wait…' : confirmLabel}
           </Button>
         </div>
       </div>
