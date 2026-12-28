@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { createEvent, findDuplicate, getEvent, updateEvent } from '../lib/events.js';
-import { EVENT_TIME_ZONE, formatRome, formatUtcTime, utcToRomeInputs } from '../lib/datetime.js';
+import { USER_TIME_ZONE, formatDateTime, formatUtcTime, utcToInputs } from '../lib/datetime.js';
 import { validateEventForm } from '../lib/validation.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { Button, ErrorState, PageHeader, Panel, Spinner, TextField } from '../components/ui.jsx';
@@ -33,7 +33,7 @@ export default function EventFormPage() {
       } else if (!event) {
         setLoadError('Event not found. It may have been deleted.');
       } else {
-        const { date, time } = utcToRomeInputs(event.starts_at);
+        const { date, time } = utcToInputs(event.starts_at);
         setForm({ name: event.name, date, time, url: event.event_url });
       }
       setLoading(false);
@@ -131,7 +131,7 @@ export default function EventFormPage() {
               required
               value={form.time}
               error={errors.time}
-              hint={`${EVENT_TIME_ZONE} time`}
+              hint={`Your time zone: ${USER_TIME_ZONE}`}
               onChange={setField('time')}
             />
           </div>
@@ -149,7 +149,7 @@ export default function EventFormPage() {
 
           {startsAt && (
             <p className="rounded-md bg-white/5 px-3 py-2 text-sm text-muted">
-              Preview: <strong className="text-text">{formatRome(startsAt)}</strong> → saved as{' '}
+              Preview: <strong className="text-text">{formatDateTime(startsAt)}</strong> → saved as{' '}
               {formatUtcTime(startsAt)}
             </p>
           )}

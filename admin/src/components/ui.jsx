@@ -3,7 +3,7 @@ import { forwardRef } from 'react';
 const BUTTON_VARIANTS = {
   primary: 'bg-primary text-white hover:brightness-110',
   secondary: 'border border-white/20 bg-transparent text-text hover:bg-white/10',
-  danger: 'bg-red-600 text-white hover:bg-red-500',
+  danger: 'bg-primary text-white hover:brightness-110',
 };
 
 export const Button = forwardRef(function Button(

@@ -1,4 +1,4 @@
-import { romeLocalToUtc } from './datetime.js';
+import { localToUtc, utcToInputs } from './datetime.js';
 
 export const NAME_MAX_LENGTH = 200;
 export const URL_MAX_LENGTH = 2048;
@@ -7,7 +7,7 @@ export const URL_MAX_LENGTH = 2048;
  * Validates the event form values.
  * Returns `errors` (blocking), `warnings` (informational) and, when valid, the payload for the database.
  */
-export function validateEventForm({ name, date, time, url }, now = new Date()) {
+export function validateEventForm({ name, date, time, url }, now = new Date(), timeZone) {
   const errors = {};
   const warnings = [];
 
@@ -35,7 +35,7 @@ export function validateEventForm({ name, date, time, url }, now = new Date()) {
     errors.time = 'Time is required.';
   }
   if (date && time) {
-    const converted = romeLocalToUtc(date, time);
+    const converted = localToUtc(date, time, timeZone);
     if (!converted.ok && converted.reason === 'nonexistent') {
       errors.time =
         'This time does not exist: it is skipped by the switch to daylight saving time. Choose another time.';
@@ -61,6 +61,55 @@ export function validateEventForm({ name, date, time, url }, now = new Date()) {
     warnings,
     value: valid ? { name: cleanName, starts_at: startsAt, event_url: cleanUrl } : null,
   };
+}
+
+export const DECK_TEXT_MAX_LENGTH = 120;
+
+/**
+ * Validates the deck form fields (the decklist and colors are validated separately).
+ * The last played day cannot be later than today in the admin's time zone.
+ */
+export function validateDeckForm({ name, author, format, wins, losses, date }, now = new Date(), timeZone) {
+  const errors = {};
+  const value = {};
+
+  for (const [field, raw, label] of [
+    ['name', name, 'Name'],
+    ['author', author, 'Author'],
+  ]) {
+    value[field] = String(raw ?? '').trim();
+    if (!value[field]) {
+      errors[field] = `${label} is required.`;
+    } else if (value[field].length > DECK_TEXT_MAX_LENGTH) {
+      errors[field] = `${label} cannot exceed ${DECK_TEXT_MAX_LENGTH} characters.`;
+    }
+  }
+
+  if (!format) errors.format = 'Format is required.';
+  value.format = format;
+
+  for (const [field, raw] of [
+    ['wins', wins],
+    ['losses', losses],
+  ]) {
+    const text = String(raw ?? '').trim();
+    if (/^\d{1,6}$/.test(text)) value[field] = Number(text);
+    else errors[field] = 'Enter a whole number, 0 or more.';
+  }
+
+  const noonUtc = localToUtc(date, '12:00', 'UTC');
+  if (!date) {
+    errors.date = 'Date is required.';
+  } else if (!noonUtc.ok) {
+    errors.date = 'Invalid date.';
+  } else if (date > utcToInputs(now.toISOString(), timeZone).date) {
+    errors.date = 'The date cannot be in the future.';
+  } else {
+    value.last_played_at = noonUtc.iso;
+  }
+
+  const valid = Object.keys(errors).length === 0;
+  return { valid, errors, value: valid ? value : null };
 }
 
 function canParseUrl(value) {

@@ -10,7 +10,9 @@ export const DECK_FORMATS = [
 ];
 
 const COLOR_ORDER = ["W", "U", "B", "R", "G"];
-const FALLBACK_TIME_ZONE = "Europe/Rome";
+// A deck date is a day stored at noon UTC: "today" can be up to 26 hours ahead
+// of the cutoff (just after midnight in UTC+14).
+const DECK_DAY_TOLERANCE_MS = 26 * 60 * 60 * 1000;
 const LOAD_ERROR_MESSAGE = "Unable to load decks. Please try again.";
 
 function emptyPage(cutoff, error = "") {
@@ -65,7 +67,7 @@ export async function getDecksPage({
             p_card: String(card).trim(),
             p_colors: normalizeColors(colors),
             p_exact_colors: Boolean(exactColors),
-            p_before: before,
+            p_before: new Date(Date.parse(before) + DECK_DAY_TOLERANCE_MS).toISOString(),
             p_offset: pageOffset,
             p_limit: pageLimit + 1,
           })
@@ -91,26 +93,19 @@ export async function getDecksPage({
   }
 }
 
-function getFormatterDate(iso, { timeZone } = {}) {
+// Read in UTC so every visitor sees the day that was entered.
+export function formatDeckDate(iso) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
-    return null;
+    return "";
   }
 
   return new Intl.DateTimeFormat("en-GB", {
-    timeZone,
+    timeZone: "UTC",
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(date);
-}
-
-export function formatDeckDate(iso, options) {
-  return getFormatterDate(iso, options) ?? "";
-}
-
-export function formatDeckDateFallback(iso) {
-  return formatDeckDate(iso, { timeZone: FALLBACK_TIME_ZONE });
 }
 
 export function formatDeckRecord(deck) {

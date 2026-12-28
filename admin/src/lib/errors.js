@@ -16,7 +16,7 @@ export function friendlyError(error) {
     return 'This account is not allowed to perform this operation.';
   }
   if (code === '23514') {
-    return 'The database rejected the data: check the field lengths and the URL format.';
+    return 'The database rejected the data: check the field values and lengths.';
   }
   if (code === '23505') {
     return 'An item with this data already exists.';

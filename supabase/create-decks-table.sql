@@ -16,7 +16,7 @@ create table public.decks (
     format in ('standard', 'historic', 'timeless')
   ),
   colors text[] not null check (
-    cardinality(colors) between 1 and 5
+    cardinality(colors) between 0 and 5
     and colors <@ array['W', 'U', 'B', 'R', 'G']::text[]
     and cardinality(colors) = (
       (case when 'W' = any(colors) then 1 else 0 end) +
@@ -244,7 +244,8 @@ as $function$
     and (
       cardinality(filters.selected_colors) = 0
       or (
-        deck.colors <@ filters.selected_colors
+        cardinality(deck.colors) > 0
+        and deck.colors <@ filters.selected_colors
         and (
           not coalesce(p_exact_colors, false)
           or deck.colors @> filters.selected_colors

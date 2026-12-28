@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getEventStats, getNextEvents } from '../lib/events.js';
-import { formatRome } from '../lib/datetime.js';
+import { formatDateTime } from '../lib/datetime.js';
 import { EmptyState, ErrorState, PageHeader, Panel, Spinner } from '../components/ui.jsx';
 
 function StatCard({ label, value }) {
@@ -75,7 +75,7 @@ export default function DashboardPage() {
                   >
                     <span className="font-medium text-text">{event.name}</span>
                     <time dateTime={event.starts_at} className="text-sm text-muted">
-                      {formatRome(event.starts_at)}
+                      {formatDateTime(event.starts_at)}
                     </time>
                   </Link>
                 </li>

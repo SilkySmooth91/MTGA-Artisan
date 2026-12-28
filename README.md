@@ -16,12 +16,15 @@ Sito ufficiale MTGA Artisan realizzato con Astro.
 
 ## Pannello admin (`admin/`)
 
-App separata (Vite + React) per gestire gli eventi, pubblicata su `admin.mtgaartisan.com`. Ha il proprio `package.json`: non influisce sul build del sito.
+App separata (Vite + React) per gestire eventi e deck, pubblicata su `admin.mtgaartisan.com`. Ha il proprio `package.json`: non influisce sul build del sito.
 
 - `cd admin && npm install`
 - Copia `admin/.env.example` in `admin/.env` e compila `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (solo chiave pubblica: la `service_role` non va mai usata qui).
 - `npm run dev` — server locale · `npm run build` — build · `npm test` — test unitari
-- **Permessi**: esegui una volta `supabase/admin-permissions.sql` nel SQL Editor di Supabase (dopo `create-events-table.sql`). Tutti gli utenti autenticati possono scrivere su `events`, quindi in Supabase (Authentication → Sign In / Providers) le registrazioni pubbliche e gli accessi anonimi devono restare **disattivati**.
+- **Permessi**: esegui `supabase/admin-permissions.sql` nel SQL Editor di Supabase (dopo `create-events-table.sql` e `create-decks-table.sql`; si può rieseguire). Tutti gli utenti autenticati possono scrivere su `events` e `decks`, quindi in Supabase (Authentication → Sign In / Providers) le registrazioni pubbliche e gli accessi anonimi devono restare **disattivati**.
+- **Deck incolori**: se la tabella `decks` è stata creata prima del loro supporto, esegui anche `supabase/allow-colorless-decks.sql`.
+- **Date e orari**: ogni admin inserisce e vede gli orari degli eventi nel fuso del proprio browser (salvati in UTC). La data dei deck è invece un giorno senza orario (salvato a mezzogiorno UTC), uguale per tutti.
+- **Deck**: si inseriscono incollando l'export di Arena (salvato com'è; le carte sono ricavate da lì). I colori sono calcolati con l'API di Scryfall dalle carte non terra di mainboard e companion, e si possono correggere a mano.
 - **Aggiungere un admin**: Authentication → Users → Add user → Create new user (con *Auto Confirm User*). **Rimuoverlo**: Delete user.
 - **Vercel**: progetto separato con *Root Directory* `admin`, variabili d'ambiente `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 

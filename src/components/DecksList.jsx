@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   DECKS_PAGE_SIZE,
   formatDeckDate,
-  formatDeckDateFallback,
   formatDeckRecord,
   formatDeckWinRate,
   getDecksPage,
@@ -57,11 +56,7 @@ function DeckColorBar({ colors }) {
   );
 }
 
-function DeckRow({ deck, localTime }) {
-  const dateText = localTime
-    ? formatDeckDate(deck.last_played_at)
-    : formatDeckDateFallback(deck.last_played_at);
-
+function DeckRow({ deck }) {
   return (
     <li className="deck-list-row group">
       <span aria-hidden="true" className="deck-row-hover" />
@@ -87,7 +82,9 @@ function DeckRow({ deck, localTime }) {
         {formatDeckWinRate(deck)}
       </div>
       <div className="deck-row-cell justify-end text-right text-xs text-nav-link group-hover:text-text md:text-sm">
-        <time dateTime={deck.last_played_at}>{dateText}</time>
+        <time dateTime={deck.last_played_at}>
+          {formatDeckDate(deck.last_played_at)}
+        </time>
       </div>
     </li>
   );
@@ -188,7 +185,6 @@ function DeckFilters({
 }
 
 export default function DecksList({ format = null, initialPage }) {
-  const [localTime, setLocalTime] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState(createEmptyFilters);
   const [decks, setDecks] = useState(initialPage?.decks ?? []);
@@ -243,7 +239,6 @@ export default function DecksList({ format = null, initialPage }) {
   );
 
   useEffect(() => {
-    setLocalTime(true);
     cutoffRef.current = new Date().toISOString();
 
     const defaultFilters = createEmptyFilters();
@@ -306,7 +301,7 @@ export default function DecksList({ format = null, initialPage }) {
         {decks.length > 0 && (
           <ul className="deck-list">
             {decks.map((deck) => (
-              <DeckRow key={deck.id} deck={deck} localTime={localTime} />
+              <DeckRow key={deck.id} deck={deck} />
             ))}
           </ul>
         )}

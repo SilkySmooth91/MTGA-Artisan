@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import {
-  formatRome,
+  formatDateTime,
   formatUtcTime,
-  romeLocalToUtc,
-  utcToRomeInputs,
+  localToUtc,
+  utcToInputs,
 } from './datetime.js';
 import { validateEventForm } from './validation.js';
 
-describe('romeLocalToUtc', () => {
+const ROME = 'Europe/Rome';
+const romeLocalToUtc = (date, time) => localToUtc(date, time, ROME);
+
+describe('localToUtc', () => {
+  it('converts from the given time zone, so two admins can mean the same instant', () => {
+    expect(localToUtc('2026-12-28', '16:00', 'America/Argentina/Buenos_Aires').iso).toBe(
+      '2026-12-28T19:00:00.000Z',
+    );
+    expect(formatDateTime('2026-12-28T19:00:00.000Z', ROME)).toBe('28/12/2026 20:00 CET');
+  });
+
   it('uses UTC+2 in summer and UTC+1 in winter', () => {
     expect(romeLocalToUtc('2026-10-18', '14:00')).toEqual({
       ok: true,
@@ -55,8 +65,8 @@ describe('romeLocalToUtc', () => {
 describe('formatting helpers', () => {
   it('round-trips between UTC and the form values', () => {
     const iso = '2026-10-18T12:00:00.000Z';
-    expect(utcToRomeInputs(iso)).toEqual({ date: '2026-10-18', time: '14:00' });
-    expect(formatRome(iso)).toBe('18/10/2026 14:00 CEST');
+    expect(utcToInputs(iso, ROME)).toEqual({ date: '2026-10-18', time: '14:00' });
+    expect(formatDateTime(iso, ROME)).toBe('18/10/2026 14:00 CEST');
     expect(formatUtcTime(iso)).toBe('12:00 UTC');
   });
 });
@@ -71,7 +81,7 @@ describe('validateEventForm', () => {
   const now = new Date('2026-12-01T00:00:00Z');
 
   it('returns a trimmed payload for valid values', () => {
-    const result = validateEventForm(valid, now);
+    const result = validateEventForm(valid, now, ROME);
     expect(result.valid).toBe(true);
     expect(result.value).toEqual({
       name: 'Standard Artisan Cup',

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, deleteEvent, listEvents } from '../lib/events.js';
-import { formatRome } from '../lib/datetime.js';
+import { formatDateTime } from '../lib/datetime.js';
 import { useToast } from '../context/ToastContext.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import { Button, EmptyState, ErrorState, PageHeader, Spinner } from '../components/ui.jsx';
@@ -146,7 +146,7 @@ export default function EventsListPage() {
                   <tr key={event.id} className="hover:bg-white/5">
                     <td className="max-w-xs px-4 py-3 font-medium wrap-break-word">{event.name}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-muted">
-                      <time dateTime={event.starts_at}>{formatRome(event.starts_at)}</time>
+                      <time dateTime={event.starts_at}>{formatDateTime(event.starts_at)}</time>
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -218,7 +218,7 @@ export default function EventsListPage() {
       >
         {toDelete && (
           <p>
-            <strong className="text-text">{toDelete.name}</strong> ({formatRome(toDelete.starts_at)}) will be
+            <strong className="text-text">{toDelete.name}</strong> ({formatDateTime(toDelete.starts_at)}) will be
             permanently deleted.
           </p>
         )}

@@ -5,6 +5,8 @@ import LoginPage from './pages/LoginPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import EventsListPage from './pages/EventsListPage.jsx';
 import EventFormPage from './pages/EventFormPage.jsx';
+import DecksListPage from './pages/DecksListPage.jsx';
+import DeckFormPage from './pages/DeckFormPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
@@ -17,6 +19,9 @@ export default function App() {
           <Route path="events" element={<EventsListPage />} />
           <Route path="events/new" element={<EventFormPage />} />
           <Route path="events/:id" element={<EventFormPage />} />
+          <Route path="decks" element={<DecksListPage />} />
+          <Route path="decks/new" element={<DeckFormPage />} />
+          <Route path="decks/:id" element={<DeckFormPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>

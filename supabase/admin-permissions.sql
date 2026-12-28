@@ -1,5 +1,6 @@
--- Write access to public.events for the admin panel (admin.mtgaartisan.com).
--- Run AFTER create-events-table.sql, in the Supabase SQL editor.
+-- Write access to public.events and public.decks for the admin panel (admin.mtgaartisan.com).
+-- Run AFTER create-events-table.sql and create-decks-table.sql, in the Supabase SQL editor.
+-- Safe to re-run.
 --
 -- Security model: public sign-ups MUST stay disabled (Authentication > Sign In / Providers,
 -- "Allow new users to sign up" off, anonymous sign-ins off). Every authenticated user is
@@ -38,6 +39,28 @@ on public.events for delete
 to authenticated
 using ( true );
 
+-- Decks. Length and decklist limits are already enforced by create-decks-table.sql.
+grant insert, update, delete on table public.decks to authenticated;
+
+drop policy if exists "Authenticated can insert decks" on public.decks;
+create policy "Authenticated can insert decks"
+on public.decks for insert
+to authenticated
+with check ( true );
+
+drop policy if exists "Authenticated can update decks" on public.decks;
+create policy "Authenticated can update decks"
+on public.decks for update
+to authenticated
+using ( true )
+with check ( true );
+
+drop policy if exists "Authenticated can delete decks" on public.decks;
+create policy "Authenticated can delete decks"
+on public.decks for delete
+to authenticated
+using ( true );
+
 commit;
 
 -- Rollback (run manually if needed):
@@ -49,4 +72,8 @@ commit;
 -- alter table public.events
 --   drop constraint if exists events_name_max_length,
 --   drop constraint if exists events_event_url_max_length;
+-- drop policy if exists "Authenticated can insert decks" on public.decks;
+-- drop policy if exists "Authenticated can update decks" on public.decks;
+-- drop policy if exists "Authenticated can delete decks" on public.decks;
+-- revoke insert, update, delete on table public.decks from authenticated;
 -- commit;

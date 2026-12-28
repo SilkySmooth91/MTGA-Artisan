@@ -6,7 +6,7 @@ export const PAGE_SIZE = 10;
 const COLUMNS = 'id, name, starts_at, event_url, created_at';
 
 // Escape LIKE wildcards so the search term is matched literally.
-function escapeLike(term) {
+export function escapeLike(term) {
   return term.replace(/[\\%_]/g, (char) => `\\${char}`);
 }
 

@@ -6,6 +6,7 @@ import { Button } from './ui.jsx';
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/events', label: 'Events' },
+  { to: '/decks', label: 'Decks' },
 ];
 
 function navLinkClass({ isActive }) {
@@ -41,13 +42,6 @@ export default function Layout() {
               {item.label}
             </NavLink>
           ))}
-          <span
-            aria-disabled="true"
-            className="flex cursor-not-allowed items-center justify-between rounded-md px-3 py-2 text-sm text-muted/50"
-          >
-            Deck
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] uppercase">coming soon</span>
-          </span>
         </nav>
       </aside>
 
