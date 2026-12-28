@@ -1,0 +1,117 @@
+---
+import CallToAction from "../../../components/CallToAction.astro";
+import CopyArenaButton from "../../../components/CopyArenaButton.jsx";
+import DeckCards from "../../../components/DeckCards.jsx";
+import { DeckColorBar } from "../../../components/DecksList.jsx";
+import Footer from "../../../components/Footer.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { buildDeckView } from "../../../lib/deckCards.js";
+import {
+  DECK_FORMATS,
+  formatDeckDate,
+  formatDeckRecord,
+  formatDeckWinRate,
+  getDeck,
+} from "../../../lib/decks.js";
+import "../../../styles/decks.css";
+import "../../../styles/deck-detail.css";
+
+// Rendered on request so new decks are available without a new deploy.
+export const prerender = false;
+
+const { id = "" } = Astro.params;
+const { deck, error } = await getDeck(id);
+const view = deck ? await buildDeckView(deck) : null;
+const format = DECK_FORMATS.find((item) => item.slug === deck?.format);
+const curveMax = Math.max(1, ...(view?.curve ?? []).map((bar) => bar.count));
+
+if (!deck) Astro.response.status = error ? 503 : 404;
+
+Astro.response.headers.set(
+  "Cache-Control",
+  view?.complete
+    ? "public, max-age=0, s-maxage=300, stale-while-revalidate=600"
+    : "no-store",
+);
+---
+
+<Layout
+  title={deck ? `${deck.name} by ${deck.author} | MTGA Artisan` : "Deck not found | MTGA Artisan"}
+  description={deck
+    ? `${format?.label} Artisan decklist by ${deck.author}: ${formatDeckRecord(deck)} (${formatDeckWinRate(deck)} win rate).`
+    : undefined}
+  noindex={!deck}
+>
+  <Navbar />
+
+  <main class="mx-auto w-full max-w-6xl px-4 py-16 md:px-6">
+    <a href={format ? `/decks/${format.slug}` : "/decks"} class="text-sm font-semibold">
+      &larr; {format ? `${format.label} decks` : "All decks"}
+    </a>
+
+    {deck && view ? (
+      <>
+        <header class="deck-detail-header">
+          <div class="min-w-0">
+            <h1 class="font-heading text-4xl tracking-wide text-primary md:text-5xl">
+              {deck.name}
+            </h1>
+            <div class="deck-detail-meta">
+              <DeckColorBar colors={deck.colors} />
+              <span>by {deck.author}</span>
+              <span>{format?.label}</span>
+              <span>Record {formatDeckRecord(deck)}</span>
+              <span>Win rate {formatDeckWinRate(deck)}</span>
+              <time datetime={deck.last_played_at}>
+                {formatDeckDate(deck.last_played_at)}
+              </time>
+            </div>
+          </div>
+          <CopyArenaButton client:load text={deck.arena_export} />
+        </header>
+
+        {!view.complete && (
+          <p class="deck-list-message" role="status">
+            Card details are temporarily unavailable.
+          </p>
+        )}
+
+        <DeckCards
+          client:load
+          mainboardCount={view.mainboardCount}
+          mainboard={view.mainboard}
+          sideboard={view.sideboard}
+          companion={view.companion}
+        />
+
+        {view.curve.length > 0 && (
+          <section class="deck-curve" aria-labelledby="curve-heading">
+            <h2 id="curve-heading">Mana curve</h2>
+            <ol>
+              {view.curve.map((bar) => (
+                <li aria-label={`Mana value ${bar.label}: ${bar.count} ${bar.count === 1 ? "card" : "cards"}`}>
+                  <span class="deck-curve-track">
+                    <span>{bar.count}</span>
+                    <span
+                      class="deck-curve-bar"
+                      style={`height: ${(bar.count / curveMax) * 80}%`}
+                    />
+                  </span>
+                  <span>{bar.label}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </>
+    ) : (
+      <p class="deck-list-message" role="alert">
+        {error || "Deck not found."}
+      </p>
+    )}
+  </main>
+
+  <CallToAction />
+  <Footer />
+</Layout>

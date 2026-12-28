@@ -93,6 +93,45 @@ export async function getDecksPage({
   }
 }
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Returns `{ deck: null, error: "" }` when the deck does not exist. */
+export async function getDeck(id) {
+  if (!hasSupabaseEnv || !supabase) {
+    return { deck: null, error: "Deck data is not configured." };
+  }
+
+  if (!UUID_PATTERN.test(id)) {
+    return { deck: null, error: "" };
+  }
+
+  try {
+    const { data, error } = await runQueryWithRetry(
+      (signal) =>
+        supabase
+          .from("decks")
+          .select(
+            "id, name, author, format, colors, wins, losses, win_rate_pct, last_played_at, cards, arena_export",
+          )
+          .eq("id", id)
+          .abortSignal(signal)
+          .maybeSingle(),
+      "deck detail fetch",
+    );
+
+    if (error) {
+      logDeckError("Error fetching deck", error);
+      return { deck: null, error: LOAD_ERROR_MESSAGE };
+    }
+
+    return { deck: data, error: "" };
+  } catch (error) {
+    logDeckError("Error fetching deck", error);
+    return { deck: null, error: LOAD_ERROR_MESSAGE };
+  }
+}
+
 // Read in UTC so every visitor sees the day that was entered.
 export function formatDeckDate(iso) {
   const date = new Date(iso);

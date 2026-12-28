@@ -27,7 +27,7 @@ function createEmptyFilters() {
   };
 }
 
-function DeckColorBar({ colors }) {
+export function DeckColorBar({ colors }) {
   const visibleColors = COLOR_OPTIONS.filter((option) =>
     colors.includes(option.code),
   );
@@ -58,34 +58,36 @@ function DeckColorBar({ colors }) {
 
 function DeckRow({ deck }) {
   return (
-    <li className="deck-list-row group">
-      <span aria-hidden="true" className="deck-row-hover" />
+    <li>
+      <a href={`/decks/deck/${deck.id}`} className="deck-list-row group">
+        <span aria-hidden="true" className="deck-row-hover" />
 
-      <div className="deck-row-cell">
-        <DeckColorBar colors={deck.colors} />
-      </div>
-      <div className="deck-row-cell min-w-0">
-        <strong className="truncate font-heading text-lg tracking-wide text-text md:text-xl">
-          {deck.name}
-        </strong>
-      </div>
-      <div className="deck-row-cell min-w-0 text-xs text-nav-link group-hover:text-text md:text-sm">
-        <span className="truncate">by {deck.author}</span>
-      </div>
-      <div className="deck-row-cell text-xs font-semibold capitalize text-nav-link group-hover:text-text md:text-sm">
-        {deck.format}
-      </div>
-      <div className="deck-row-cell deck-row-number">
-        {formatDeckRecord(deck)}
-      </div>
-      <div className="deck-row-cell deck-row-number">
-        {formatDeckWinRate(deck)}
-      </div>
-      <div className="deck-row-cell justify-end text-right text-xs text-nav-link group-hover:text-text md:text-sm">
-        <time dateTime={deck.last_played_at}>
-          {formatDeckDate(deck.last_played_at)}
-        </time>
-      </div>
+        <div className="deck-row-cell">
+          <DeckColorBar colors={deck.colors} />
+        </div>
+        <div className="deck-row-cell min-w-0">
+          <strong className="truncate font-heading text-lg tracking-wide text-text md:text-xl">
+            {deck.name}
+          </strong>
+        </div>
+        <div className="deck-row-cell min-w-0 text-xs text-nav-link group-hover:text-text md:text-sm">
+          <span className="truncate">by {deck.author}</span>
+        </div>
+        <div className="deck-row-cell text-xs font-semibold capitalize text-nav-link group-hover:text-text md:text-sm">
+          {deck.format}
+        </div>
+        <div className="deck-row-cell deck-row-number">
+          {formatDeckRecord(deck)}
+        </div>
+        <div className="deck-row-cell deck-row-number">
+          {formatDeckWinRate(deck)}
+        </div>
+        <div className="deck-row-cell justify-end text-right text-xs text-nav-link group-hover:text-text md:text-sm">
+          <time dateTime={deck.last_played_at}>
+            {formatDeckDate(deck.last_played_at)}
+          </time>
+        </div>
+      </a>
     </li>
   );
 }

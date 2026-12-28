@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# Vercel adapter output
+.vercel/
+
 # dependencies
 node_modules/
 

@@ -7,7 +7,15 @@ Sito ufficiale MTGA Artisan realizzato con Astro.
 - `npm install` — installa le dipendenze
 - `npm run dev` — avvia il server locale
 - `npm run build` — genera la build di produzione
-- `npm run preview` — anteprima locale della build
+- `npm test` — test unitari
+
+`npm run preview` non è supportato dall'adapter Vercel: per provare il sito usa `npm run dev` o un deploy `Preview`.
+
+## Pagine dei deck
+
+- `/decks` e `/decks/<formato>` sono statiche; l'elenco si aggiorna nel browser.
+- `/decks/deck/<id>` è generata su richiesta (funzione Vercel), quindi i deck nuovi sono subito visibili. La risposta resta in cache 5 minuti: una modifica dall'admin può impiegare qualche minuto a comparire.
+- Immagini, tipi e costi di mana arrivano da Scryfall, usando la stampa indicata nell'export di Arena (set e numero) o, se manca, quella predefinita per nome.
 
 ## Deploy (Vercel)
 
